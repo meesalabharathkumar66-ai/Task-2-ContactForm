@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact Form</title>
+
+<style>
+
+body{
+font-family: Arial;
+background-color:#f4f4f4;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+padding:20px;
+border-radius:8px;
+width:300px;
+box-shadow:0 0 10px gray;
+}
+
+h2{
+text-align:center;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin:8px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:10px;
+background:blue;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:darkblue;
+}
+
+.error{
+color:red;
+font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Contact Form</h2>
+
+<form onsubmit="return validateForm()">
+
+<input type="text" id="name" placeholder="Enter your name">
+<div id="nameError" class="error"></div>
+
+<input type="email" id="email" placeholder="Enter your email">
+<div id="emailError" class="error"></div>
+
+<textarea id="message" placeholder="Enter your message"></textarea>
+<div id="messageError" class="error"></div>
+
+<button type="submit">Submit</button>
+
+</form>
+
+</div>
+
+<script>
+
+function validateForm(){
+
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let message=document.getElementById("message").value;
+
+let valid=true;
+
+if(name==""){
+document.getElementById("nameError").innerText="Name is required";
+valid=false;
+}else{
+document.getElementById("nameError").innerText="";
+}
+
+if(email==""){
+document.getElementById("emailError").innerText="Email is required";
+valid=false;
+}else{
+document.getElementById("emailError").innerText="";
+}
+
+if(message==""){
+document.getElementById("messageError").innerText="Message is required";
+valid=false;
+}else{
+document.getElementById("messageError").innerText="";
+}
+
+if(valid){
+alert("Form submitted successfully!");
+}
+
+return valid;
+
+}
+
+</script>
+
+</body>
+</html>
